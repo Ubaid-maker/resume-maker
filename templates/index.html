@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Resume Builder</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">⚡ ResumeAI</div>
+    <p class="tagline">Build a job-winning resume in 60 seconds</p>
+  </header>
+
+  <main class="container">
+
+    <div class="steps-bar">
+      <div class="step active" id="step-indicator-1">① Personal Info</div>
+      <div class="step" id="step-indicator-2">② Education & Skills</div>
+      <div class="step" id="step-indicator-3">③ Experience & Projects</div>
+    </div>
+
+    <form id="resume-form">
+
+      <!-- STEP 1 -->
+      <div class="form-step active" id="step-1">
+        <h2 class="section-title">Personal Information</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" name="name" placeholder="Ubaid Ullah" required />
+          </div>
+          <div class="field">
+            <label>Job Title / Role *</label>
+            <input type="text" name="role" placeholder="Full Stack Developer" required />
+          </div>
+          <div class="field">
+            <label>Email *</label>
+            <input type="email" name="email" placeholder="you@email.com" required />
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" name="phone" placeholder="+92 300 0000000" />
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Peshawar, Pakistan" />
+          </div>
+          <div class="field">
+            <label>LinkedIn URL</label>
+            <input type="text" name="linkedin" placeholder="linkedin.com/in/yourname" />
+          </div>
+          <div class="field">
+            <label>GitHub URL</label>
+            <input type="text" name="github" placeholder="github.com/yourname" />
+          </div>
+          <div class="field">
+            <label>Portfolio / Website</label>
+            <input type="text" name="portfolio" placeholder="yoursite.netlify.app" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-next" onclick="nextStep(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step" id="step-2">
+        <h2 class="section-title">Education & Skills</h2>
+        <div class="field">
+          <label>Education *</label>
+          <textarea name="education" rows="4" placeholder="BS Computer Science — UET Peshawar (2025-2029)&#10;GPA: 3.76/4.0&#10;Relevant courses: OOP, Database Systems, Digital Logic"></textarea>
+        </div>
+        <div class="field">
+          <label>Skills *</label>
+          <textarea name="skills" rows="4" placeholder="Python, Flask, JavaScript, React, MySQL, Groq API, n8n, Git, Netlify, Railway"></textarea>
+        </div>
+        <div class="field">
+          <label>Certifications / Achievements (optional)</label>
+          <textarea name="extra" rows="3" placeholder="TechMesh '26 Robotics - Software Team Member&#10;n8n Automation Expert - 5+ Workflows Deployed"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-back" onclick="nextStep(1)">← Back</button>
+          <button type="button" class="btn-next" onclick="nextStep(3)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step" id="step-3">
+        <h2 class="section-title">Experience & Projects</h2>
+        <div class="field">
+          <label>Work Experience</label>
+          <textarea name="experience" rows="5" placeholder="Full Stack Developer — Freelance (2024–Present)&#10;Built Flask APIs, React frontends, n8n automation for international clients on Upwork and Fiverr&#10;&#10;Graphic Designer — Remote Freelance (2023–2024)&#10;Created brand identities and social media content"></textarea>
+        </div>
+        <div class="field">
+          <label>Projects *</label>
+          <textarea name="projects" rows="5" placeholder="AI Chat App — Flask + Groq + LLaMA 3.3, deployed on Vercel&#10;URL Shortener — Flask, deployed on Railway&#10;Social Media Automation — n8n + Groq, auto-posts to LinkedIn & Instagram daily&#10;Campus-Mart — Student marketplace with auth and listings"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-back" onclick="nextStep(2)">← Back</button>
+          <button type="submit" class="btn-generate" id="generate-btn">
+            <span id="btn-text">⚡ Generate Resume with AI</span>
+            <span id="btn-loader" style="display:none;">🤖 AI is writing your resume...</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

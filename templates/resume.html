@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Resume — ResumeAI</title>
+  <link rel="stylesheet" href="/static/css/resume.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="/" class="btn-back">← Edit Resume</a>
+    </div>
+    <div class="toolbar-right">
+      <button onclick="window.print()" class="btn-print">🖨️ Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="resume-wrapper" id="resume-output">
+    <!-- Filled by JS -->
+  </div>
+
+  <script src="/static/js/resume.js"></script>
+</body>
+</html>
